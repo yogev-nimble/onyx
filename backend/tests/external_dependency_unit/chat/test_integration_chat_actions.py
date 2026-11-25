@@ -2,9 +2,9 @@
 integration tables, with code mode on and off. An Ask action waits for the
 user's approval, keyed by its integration."""
 
-import io
 import json
 from collections.abc import Generator
+from io import BytesIO
 from typing import Any
 from unittest.mock import patch
 from uuid import uuid4
@@ -140,7 +140,7 @@ def _orders_response(
         response = requests.Response()
         response.status_code = 200
         response.headers["Content-Type"] = "application/json"
-        response.raw = io.BytesIO(json.dumps({"orders": ["A-1"]}).encode())
+        response.raw = BytesIO(json.dumps({"orders": ["A-1"]}).encode())
         return response
 
     return respond
