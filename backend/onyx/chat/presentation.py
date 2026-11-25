@@ -658,6 +658,7 @@ def replay_response(
                             arguments=approval.arguments,
                             can_approve_for_chat=not always_asks(approval.action_id),
                             agent_name=agent_name,
+                            app_name=approval.app_name,
                         ),
                     )
                 )

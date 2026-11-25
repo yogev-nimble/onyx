@@ -1141,6 +1141,8 @@ class SavedToolApproval(BaseModel):
     decision: ApprovalDecision | None
     decided_via: ApprovalDecidedVia | None
     decided_at: datetime | None
+    # The integration's name; None when it is gone or the loader skips it.
+    app_name: str | None = None
 
 
 class SavedToolQuestion(BaseModel):
