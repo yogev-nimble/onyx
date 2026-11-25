@@ -369,7 +369,12 @@ exec_command (bash for Claude models; SHELL_SHAPES) / write_stdin / apply_patch 
                                         README "Skills").
   ExecCommandTool / WriteStdinTool      HarnessSandbox.exec_command / write_stdin (each
                                         command gets AGENT_BROWSER_SESSION=<chat session>, so
-                                        chats in one VM keep separate browsers); each
+                                        chats in one VM keep separate browsers, and a command
+                                        ID in its proxy URL user; the call's
+                                        sandbox/command_approvals.py:CommandApprovals shows
+                                        the egress proxy's held Ask requests of the command
+                                        as approval cards and keeps the call open while one
+                                        waits, [[craft-external-apps#source-ip-is-identity]]); each
                                         ExecOutputDelta -> ToolProgress, which the tool
                                         stops at the call's character budget (the request
                                         of the shape's arguments: max_output_tokens x 4, or
