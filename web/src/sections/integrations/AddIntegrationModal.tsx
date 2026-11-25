@@ -447,7 +447,7 @@ export default function AddIntegrationModal({
         );
       } else {
         await mutate(SWR_KEYS.integrations);
-        navigation.go(integrationHref(created.id, "configuration"));
+        navigation.go(integrationHref(created.id));
       }
     } catch (error) {
       if (error instanceof FetchError)
