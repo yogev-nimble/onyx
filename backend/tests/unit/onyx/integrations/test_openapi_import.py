@@ -201,7 +201,7 @@ def test_schema_references_are_inlined_into_the_tool() -> None:
     }
     assert "$ref" not in json.dumps(inline_path_parameters(spec)["paths"])
 
-    (tool,) = build_custom_tools_from_openapi_schema_and_headers(
+    (tool,) = build_rest_tools(
         1,
         spec,
         dynamic_schema_info=DynamicSchemaInfo(chat_session_id=None, message_id=None),
