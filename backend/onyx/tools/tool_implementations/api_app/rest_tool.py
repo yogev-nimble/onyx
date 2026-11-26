@@ -310,7 +310,7 @@ class RestTool(ApiTool):
         super().__init__(
             integration_id=integration_id,
             action_key=action_key or method_spec.raw_name,
-            name=api_app_tool_name(integration_id, method_spec.raw_name),
+            name=api_app_tool_name(integration_id, action_key or method_spec.raw_name),
             # The action's name, as the admin sees it: the operation summary, or
             # the original operationId (e.g. "ServiceNow.GetIncident").
             display_name=method_spec.spec.get("summary") or method_spec.raw_name,
