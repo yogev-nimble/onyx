@@ -36,8 +36,9 @@ A third runtime is in development: Firecracker micro-VMs on KVM nodes. The
 Helm value `craft.sandboxRuntime` (`auto` default, `firecracker`, `pod`, `off`)
 sets `SANDBOX_RUNTIME`. With `auto`, the chart renders the host agent,
 sandbox-proxy and their certificates (without `ENABLE_CRAFT`) only when it has a
-pinned release tag and `auth.sandboxNodeRegistration` (`onyx.craftFcEnabled`);
-before v6 `auto` acts as `pod`. The Kubernetes and Docker paths do not change.
+pinned release tag (`onyx.craftFcEnabled`); the chart makes the node
+registration value when none is set and keeps it on upgrade
+(`onyx.sandboxNodeRegistrationValue`); before v6 `auto` acts as `pod`. The Kubernetes and Docker paths do not change.
 
 In this document "session workspace" is the directory of one session under
 `/workspace/sessions`. "Workspace" alone, as in "workspace policy", means the
