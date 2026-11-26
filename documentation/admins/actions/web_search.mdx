@@ -26,7 +26,7 @@ The web search action does not appear in chat until an admin connects a search e
 
     <img className="rounded-image" src="/assets/admins/actions/web_search/search_engines.webp" alt="Search Engine providers"/>
 
-    <Tabs tabs={["Exa", "Serper", "Brave", "Google PSE", "SearXNG", "Tavily", "Firecrawl", "Parallel"]}>
+    <Tabs tabs={["Exa", "Serper", "Brave", "Google PSE", "SearXNG", "Tavily", "Firecrawl", "Parallel", "WebRouter"]}>
       <Tab title="Exa">
         Create an API key in the [Exa dashboard](https://dashboard.exa.ai/api-keys)
         and paste it in the **API Key** field.
@@ -82,6 +82,17 @@ The web search action does not appear in chat until an admin connects a search e
         the result snippets. Parallel does not support the `site:` operator,
         so Onyx changes a `site:` filter into a domain filter.
       </Tab>
+
+      <Tab title="WebRouter">
+        [WebRouter](https://docs.webrouter.net)
+        is an open-source library that sends each query to one of several search APIs. If that API fails,
+        the next one answers. It needs no API key, so click **Connect** and save.
+
+        With no keys, WebRouter uses the free tiers of its search APIs, which are for light use.
+        On a self-hosted deployment, you can add an API key for one of these APIs,
+        for example `TAVILY_API_KEY` or `EXA_API_KEY`, to the environment of the API server.
+        WebRouter then tries that API first. Onyx changes a `site:` filter into a domain filter.
+      </Tab>
     </Tabs>
   </Step>
 
@@ -90,7 +101,7 @@ The web search action does not appear in chat until an admin connects a search e
 
     <img className="rounded-image" src="/assets/admins/actions/web_search/crawlers.webp" alt="Web Crawler providers"/>
 
-    <Tabs tabs={["Onyx Web Crawler", "Firecrawl", "Exa", "Tavily"]}>
+    <Tabs tabs={["Onyx Web Crawler", "Firecrawl", "Exa", "Tavily", "WebRouter"]}>
       <Tab title="Onyx Web Crawler">
         **(Recommended)** The built-in crawler. It is selected by default and needs no setup.
         It works for most pages but can be less reliable on complex sites.
@@ -111,6 +122,12 @@ The web search action does not appear in chat until an admin connects a search e
       <Tab title="Tavily">
         Click **Connect** and paste your Tavily API key in the **API Key** field.
         If you entered a Tavily key for the search engine, Onyx already filled it in.
+      </Tab>
+
+      <Tab title="WebRouter">
+        Needs no API key: click **Set as Default**. WebRouter sends the URLs to an extraction API,
+        which reads the pages on its own servers. If that API fails, the next one answers.
+        API keys in the API server environment apply, as for the WebRouter search engine.
       </Tab>
     </Tabs>
   </Step>

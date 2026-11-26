@@ -177,6 +177,7 @@ anyio==4.14.2 \
     #   google-genai
     #   httpx
     #   mcp
+    #   nimble-python
     #   openai
     #   py-key-value-aio
     #   sse-starlette
@@ -754,6 +755,7 @@ distro==1.9.0 \
     --hash=sha256:7bffd925d65168f85027d8da9af6bddab658135b840670a223589bc0c8ef02b2
     # via
     #   google-genai
+    #   nimble-python
     #   openai
     #   zulip
 dnspython==2.9.2 \
@@ -1191,8 +1193,11 @@ httpx==0.28.1 \
     #   langsmith
     #   litellm
     #   mcp
+    #   nimble-python
     #   openai
+    #   tavily-python
     #   unstructured-client
+    #   webrouter
 httpx-oauth==0.15.1 \
     --hash=sha256:4094cf0938fc7252b5f5dfd62cd1ab5aee2fcb6734e621942ee17d1af4806b74 \
     --hash=sha256:89b45f250e93e42bbe9631adf349cab0e3d3ced958c07e06651735198d1bdf00
@@ -1824,6 +1829,10 @@ mwparserfromhell==0.7.2 \
 nest-asyncio==1.6.0 \
     --hash=sha256:6f172d5449aca15afd6c646851f4e31e02c598d553a667e38cafa997cfec55fe \
     --hash=sha256:87af6efd6b5e897c81050477ef65c62e2b2f35d51703cae01aff2905b1852e1c
+nimble-python==1.6.0 \
+    --hash=sha256:b0f0700232e19d45e59dd24fd748c5b0f9bd796520aa878e3a2ef2c7ef82a2d1 \
+    --hash=sha256:f746b55244034e2ec427ed04c8fe0a5ff8f05d78e4a0e94ffa6870493b90734f
+    # via webrouter
 numpy==2.4.1 \
     --hash=sha256:178de8f87948163d98a4c9ab5bee4ce6519ca918926ec8df195af582de28544d \
     --hash=sha256:20d4649c773f66cc2fc36f663e091f57c3b7655f936a4c681b4250855d1da8f5 \
@@ -2349,12 +2358,14 @@ pydantic==2.12.5 \
     #   langsmith
     #   litellm
     #   mcp
+    #   nimble-python
     #   onyx
     #   openai
     #   openapi-pydantic
     #   pyairtable
     #   pydantic-settings
     #   unstructured-client
+    #   webrouter
 pydantic-core==2.41.5 \
     --hash=sha256:0177272f88ab8312479336e1d777f6b124537d47f2123f89cb37e0accea97f90 \
     --hash=sha256:01a3d0ab748ee531f4ea6c3e48ad9dac84ddba4b0d82291f87248f2f9de8d740 \
@@ -2884,6 +2895,7 @@ requests==2.33.0 \
     #   requests-toolbelt
     #   simple-salesforce
     #   stripe
+    #   tavily-python
     #   tiktoken
     #   voyageai
     #   zeep
@@ -3035,6 +3047,7 @@ sniffio==1.3.1 \
     --hash=sha256:f4324edc670a0f49750a81b895f35c3adb843cca46f0530f79fc1babb23789dc
     # via
     #   google-genai
+    #   nimble-python
     #   openai
 sortedcontainers==2.4.0 \
     --hash=sha256:25caa5a06cc30b6b83d11423433f65d1f9d76c4c6a0c90e3379eaa43b9bfdb88 \
@@ -3103,6 +3116,10 @@ sympy==1.14.0 \
     --hash=sha256:d3d3fe8df1e5a0b42f0e7bdf50541697dbe7d23746e894990c030e2b05e72517 \
     --hash=sha256:e091cc3e99d2141a0ba2847328f5479b05d94a6635cb96148ccb3f34671bd8f5
     # via onnxruntime
+tavily-python==0.8.5 \
+    --hash=sha256:1795965c3ffe5654856244d637daa816a4ee947aca57d0588b731c69e75e71fe \
+    --hash=sha256:f8d2880f5aa67cf3ee2eb1f7c9336ea50dc331eb1e406688391badb0140599a7
+    # via webrouter
 tblib==3.2.2 \
     --hash=sha256:26bdccf339bcce6a88b2b5432c988b266ebbe63a4e593f6b578b1d2e723d2b76 \
     --hash=sha256:e9a652692d91bf4f743d4a15bc174c0b76afc750fe8c7b6d195cc1c1d6d2ccec
@@ -3149,7 +3166,9 @@ tiktoken==0.13.0 \
     --hash=sha256:d108bc2d470fc53c8ecd24f2c0fd2b5f98c33e87cdb6aa2e9b8c5dced703d273 \
     --hash=sha256:e28157350f7ebf35008dd8e9e0fdb621f976e4230c881099c85e8cf07eaa50e2 \
     --hash=sha256:eaaaef47c2406277181d2086484c317bf7fc433e2d5d03ff94f56b0dcec87471
-    # via litellm
+    # via
+    #   litellm
+    #   tavily-python
 timeago==1.0.16 \
     --hash=sha256:9b8cb2e3102b329f35a04aa4531982d867b093b19481cfbb1dac7845fa2f79b0
 tld==0.13.1 \
@@ -3274,6 +3293,7 @@ typing-extensions==4.15.0 \
     #   langchain-core
     #   langchain-protocol
     #   mcp
+    #   nimble-python
     #   office365-rest-python-client
     #   openai
     #   opentelemetry-api
@@ -3295,6 +3315,7 @@ typing-extensions==4.15.0 \
     #   typer
     #   typing-inspection
     #   urwid
+    #   webrouter
     #   zulip
 typing-inspection==0.4.2 \
     --hash=sha256:4ed1cacbdc298c220f1bd249ed5287caa16f34d44ef4e9c3d0cbad5b521545e7 \
@@ -3468,6 +3489,9 @@ wcwidth==0.9.4 \
     # via
     #   prompt-toolkit
     #   urwid
+webrouter==0.16.0 \
+    --hash=sha256:26adcd03503a5f7459f495f84735992c2720951932d986004eeeb99d8dd747f9 \
+    --hash=sha256:3ee89bae0fd054501914447e42ace2d93f239295c3e1a9b01b3eeead204f311d
 websocket-client==1.9.0 \
     --hash=sha256:9e813624b6eb619999a97dc7958469217c3176312b3a16a4bd1bc7e08a46ec98 \
     --hash=sha256:af248a825037ef591efbf6ed20cc5faa03d3b47b9e5a2230a529eeee1c1fc3ef

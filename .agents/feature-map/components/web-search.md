@@ -87,7 +87,9 @@ waits until an admin activates it.
 and `build_content_provider_from_config` turn a type, key and config into a
 client. They raise when a type's required config is missing, such as a
 SearXNG base URL or a Firecrawl base URL. See `shared_configs/enums.py` for
-the current provider types. `provider_requires_api_key` exempts only SearXNG.
+the current provider types. `provider_requires_api_key` exempts SearXNG and
+WebRouter, and `content_provider_requires_api_key` exempts the Onyx crawler and
+WebRouter. WebRouter reads backend keys from the API server environment.
 With no active content provider, `open_url` uses the built-in `OnyxWebCrawler`.
 
 **Shared keys.** Some vendors serve both search and content. Their key is
@@ -241,7 +243,7 @@ change on tool behaviour, such as partial results or the indexed fallback.
   `tools/tool_implementations/open_url/`, and add a branch to the matching
   factory in `tools/tool_implementations/web_search/providers.py`. List the
   current clients with `git ls-files backend/onyx/tools/tool_implementations/web_search/clients/`.
-  Update `provider_requires_api_key` if it needs no key, the key-sync lists in
+  Update `provider_requires_api_key` or `content_provider_requires_api_key` if it needs no key, the key-sync lists in
   `server/manage/web_search/api.py` if one key serves both sides, and the admin
   setup form in `web/src/views/admin/WebSearchPage/`. The admin page lists a
   provider only after its type is in `web/src/lib/webSearch/types.ts` and its

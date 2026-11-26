@@ -50,6 +50,7 @@ from onyx.tools.tool_implementations.web_search.models import WebContentProvider
 from onyx.tools.tool_implementations.web_search.providers import (
     build_content_provider_from_config,
     build_search_provider_from_config,
+    content_provider_requires_api_key,
     provider_requires_api_key,
 )
 from onyx.utils.logger import setup_logger
@@ -504,9 +505,11 @@ def test_content_provider(
     _: User = Depends(require_permission(Permission.FULL_ADMIN_PANEL_ACCESS)),
     db_session: Session = Depends(get_session),
 ) -> dict[str, str]:
+    requires_key = content_provider_requires_api_key(request.provider_type)
+
     # Determine which API key to use
     api_key = request.api_key
-    if request.use_stored_key:
+    if request.use_stored_key and requires_key:
         existing_provider = fetch_web_content_provider_by_type(
             request.provider_type, db_session
         )
@@ -525,7 +528,7 @@ def test_content_provider(
         )
         api_key = existing_provider.api_key.get_value(apply_mask=False)
 
-    if not api_key:
+    if requires_key and not api_key:
         raise OnyxError(
             OnyxErrorCode.BAD_REQUEST,
             "API key is required. Either provide api_key or set use_stored_key to true.",
@@ -534,7 +537,7 @@ def test_content_provider(
     try:
         provider = build_content_provider_from_config(
             provider_type=request.provider_type,
-            api_key=api_key,
+            api_key=api_key or "",
             config=request.config,
         )
     except ValueError as exc:

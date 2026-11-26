@@ -7,6 +7,7 @@ import {
   SvgSearXNG,
   SvgSerper,
   SvgTavily,
+  SvgWebRouter,
 } from "@opal/logos";
 import { markdown } from "@opal/utils";
 import type {
@@ -76,6 +77,11 @@ export const SEARCH_PROVIDER_DETAILS: Record<
     apiKeyUrl: "https://platform.parallel.ai",
     logo: SvgParallel,
   },
+  webrouter: {
+    label: "WebRouter",
+    subtitle: "WebRouter Search",
+    logo: SvgWebRouter,
+  },
 };
 
 export const SEARCH_PROVIDER_ORDER = Object.keys(
@@ -139,6 +145,7 @@ const SEARCH_PROVIDER_CAPABILITIES: Record<
     requiredConfigKeys: ["base_url"],
   },
   parallel: { requiresApiKey: true, requiredConfigKeys: [] },
+  webrouter: { requiresApiKey: false, requiredConfigKeys: [] },
 };
 
 const DEFAULT_SEARCH_CAPABILITIES: SearchProviderCapabilities = {
@@ -179,8 +186,10 @@ export function isSearchProviderConfigured(
   providerType: string,
   provider: SearchProviderLike
 ): boolean {
+  // A keyless provider with no required config is configured once it is saved.
+  if (!provider) return false;
   const caps = getSearchCapabilities(providerType);
-  if (caps.requiresApiKey && !provider?.masked_api_key) return false;
+  if (caps.requiresApiKey && !provider.masked_api_key) return false;
   for (const requiredKey of caps.requiredConfigKeys) {
     if (
       !getStoredSearchConfigValue(providerType, requiredKey, provider?.config)
@@ -256,6 +265,11 @@ export const CONTENT_PROVIDER_DETAILS: Record<string, ContentProviderDetail> = {
     subtitleKey: "contentProviders.tavily.subtitle",
     logo: SvgTavily,
   },
+  webrouter: {
+    label: "WebRouter",
+    subtitleKey: "contentProviders.webrouter.subtitle",
+    logo: SvgWebRouter,
+  },
 };
 
 export const CONTENT_PROVIDER_ORDER = Object.keys(
@@ -275,6 +289,7 @@ const CONTENT_PROVIDER_CAPABILITIES: Record<
   ContentProviderCapabilities
 > = {
   onyx_web_crawler: { requiresApiKey: false, requiredConfigKeys: [] },
+  webrouter: { requiresApiKey: false, requiredConfigKeys: [] },
   firecrawl: {
     requiresApiKey: true,
     requiredConfigKeys: ["base_url"],
@@ -309,6 +324,12 @@ function getStoredContentConfigValue(
     if (typeof value === "string" && value.length > 0) return value;
   }
   return "";
+}
+
+export function contentProviderRequiresApiKey(
+  providerType: WebContentProviderType
+): boolean {
+  return getContentCapabilities(providerType).requiresApiKey;
 }
 
 export function isContentProviderConfigured(

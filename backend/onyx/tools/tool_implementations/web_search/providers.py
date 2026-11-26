@@ -12,6 +12,7 @@ from onyx.tools.tool_implementations.open_url.onyx_web_crawler import (
     OnyxWebCrawler,
 )
 from onyx.tools.tool_implementations.open_url.tavily import TavilyExtractClient
+from onyx.tools.tool_implementations.open_url.webrouter import WebRouterContentClient
 from onyx.tools.tool_implementations.web_search.clients.brave_client import BraveClient
 from onyx.tools.tool_implementations.web_search.clients.exa_client import ExaClient
 from onyx.tools.tool_implementations.web_search.clients.firecrawl_client import (
@@ -31,6 +32,9 @@ from onyx.tools.tool_implementations.web_search.clients.serper_client import (
 )
 from onyx.tools.tool_implementations.web_search.clients.tavily_client import (
     TavilyClient,
+)
+from onyx.tools.tool_implementations.web_search.clients.webrouter_client import (
+    WebRouterSearchClient,
 )
 from onyx.tools.tool_implementations.web_search.models import (
     DEFAULT_MAX_RESULTS,
@@ -67,10 +71,21 @@ def _parse_positive_int_config(
 
 def provider_requires_api_key(provider_type: WebSearchProviderType) -> bool:
     """Return True if the given provider type requires an API key.
-    This list is most likely just going to contain SEARXNG. The way it works is that it uses public search engines that do not
-    require an API key. You can also set it up in a way which requires a key but SearXNG itself does not require a key.
+    SearXNG uses public search engines that do not require an API key. You can also set it up in a way which requires
+    a key but SearXNG itself does not require a key. WebRouter uses the keyless tiers of its backends, or the backend
+    keys in the API server environment.
     """
-    return provider_type != WebSearchProviderType.SEARXNG
+    return provider_type not in (
+        WebSearchProviderType.SEARXNG,
+        WebSearchProviderType.WEBROUTER,
+    )
+
+
+def content_provider_requires_api_key(provider_type: WebContentProviderType) -> bool:
+    return provider_type not in (
+        WebContentProviderType.ONYX_WEB_CRAWLER,
+        WebContentProviderType.WEBROUTER,
+    )
 
 
 def build_search_provider_from_config(
@@ -89,6 +104,17 @@ def build_search_provider_from_config(
         return SearXNGClient(
             searxng_base_url,
             num_results=num_results,
+        )
+
+    if provider_type == WebSearchProviderType.WEBROUTER:
+        return WebRouterSearchClient(
+            num_results=num_results,
+            timeout_seconds=_parse_positive_int_config(
+                raw_value=config.get("timeout_seconds"),
+                default=30,
+                provider_name="WebRouter",
+                config_key="timeout_seconds",
+            ),
         )
 
     # All other providers require an API key
@@ -217,6 +243,11 @@ def build_content_provider_from_config(
 
     if provider_type == WebContentProviderType.TAVILY:
         return TavilyExtractClient(api_key=api_key)
+
+    if provider_type == WebContentProviderType.WEBROUTER:
+        if config.timeout_seconds is None:
+            return WebRouterContentClient()
+        return WebRouterContentClient(timeout_seconds=config.timeout_seconds)
 
 
 def get_default_provider() -> WebSearchProvider | None:

@@ -131,6 +131,7 @@ backend = [
     "mitmproxy==12.2.3",
     "sendgrid==6.12.5",
     "exa_py==1.15.4",
+    "webrouter==0.16.0",
     "braintrust==0.37.0",
     "langfuse==4.14.4",
     "nest_asyncio==1.6.0",

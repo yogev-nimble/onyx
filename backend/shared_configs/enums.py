@@ -32,6 +32,7 @@ class WebSearchProviderType(str, Enum):
     TAVILY = "tavily"
     FIRECRAWL = "firecrawl"
     PARALLEL = "parallel"
+    WEBROUTER = "webrouter"
 
 
 class WebContentProviderType(str, Enum):
@@ -39,6 +40,7 @@ class WebContentProviderType(str, Enum):
     FIRECRAWL = "firecrawl"
     EXA = "exa"
     TAVILY = "tavily"
+    WEBROUTER = "webrouter"
 
 
 class TracingProviderType(str, Enum):

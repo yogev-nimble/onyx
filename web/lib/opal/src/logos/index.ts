@@ -93,6 +93,7 @@ export { default as SvgTeams } from "@opal/logos/teams";
 export { default as SvgTestRail } from "@opal/logos/testrail";
 export { default as SvgTypeSafe } from "@opal/logos/typesafe";
 export { default as SvgVoyage } from "@opal/logos/voyage";
+export { default as SvgWebRouter } from "@opal/logos/webrouter";
 export { default as SvgWikipedia } from "@opal/logos/wikipedia";
 export { default as SvgXAI } from "@opal/logos/xai";
 export { default as SvgXenForo } from "@opal/logos/xenforo";

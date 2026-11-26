@@ -17,13 +17,15 @@ export type WebSearchProviderType =
   | "brave"
   | "tavily"
   | "firecrawl"
-  | "parallel";
+  | "parallel"
+  | "webrouter";
 
 export type WebContentProviderType =
   | "firecrawl"
   | "onyx_web_crawler"
   | "exa"
   | "tavily"
+  | "webrouter"
   | (string & {});
 
 /** Which web-search provider category we are configuring. */

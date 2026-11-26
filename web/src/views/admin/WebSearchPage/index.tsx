@@ -242,6 +242,17 @@ export default function WebSearchPage() {
         } satisfies WebContentProviderView;
       }
 
+      if (providerType === "webrouter") {
+        return {
+          id: -5,
+          name: "WebRouter",
+          provider_type: "webrouter",
+          is_active: false,
+          config: null,
+          masked_api_key: null,
+        } satisfies WebContentProviderView;
+      }
+
       return null;
     }).filter(Boolean) as WebContentProviderView[];
 

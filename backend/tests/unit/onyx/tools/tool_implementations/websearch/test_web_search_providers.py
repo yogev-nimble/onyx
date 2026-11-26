@@ -1,5 +1,6 @@
 import pytest
 
+from onyx.tools.tool_implementations.open_url.webrouter import WebRouterContentClient
 from onyx.tools.tool_implementations.web_search.clients.brave_client import BraveClient
 from onyx.tools.tool_implementations.web_search.clients.firecrawl_client import (
     FirecrawlSearchClient,
@@ -7,11 +8,17 @@ from onyx.tools.tool_implementations.web_search.clients.firecrawl_client import 
 from onyx.tools.tool_implementations.web_search.clients.parallel_client import (
     ParallelSearchClient,
 )
+from onyx.tools.tool_implementations.web_search.clients.webrouter_client import (
+    WebRouterSearchClient,
+)
+from onyx.tools.tool_implementations.web_search.models import WebContentProviderConfig
 from onyx.tools.tool_implementations.web_search.providers import (
+    build_content_provider_from_config,
     build_search_provider_from_config,
+    content_provider_requires_api_key,
     provider_requires_api_key,
 )
-from shared_configs.enums import WebSearchProviderType
+from shared_configs.enums import WebContentProviderType, WebSearchProviderType
 
 
 def test_provider_requires_api_key() -> None:
@@ -23,6 +30,37 @@ def test_provider_requires_api_key() -> None:
     assert provider_requires_api_key(WebSearchProviderType.FIRECRAWL) is True
     assert provider_requires_api_key(WebSearchProviderType.PARALLEL) is True
     assert provider_requires_api_key(WebSearchProviderType.SEARXNG) is False
+    assert provider_requires_api_key(WebSearchProviderType.WEBROUTER) is False
+
+
+def test_content_provider_requires_api_key() -> None:
+    assert content_provider_requires_api_key(WebContentProviderType.TAVILY) is True
+    assert (
+        content_provider_requires_api_key(WebContentProviderType.ONYX_WEB_CRAWLER)
+        is False
+    )
+    assert content_provider_requires_api_key(WebContentProviderType.WEBROUTER) is False
+
+
+def test_build_webrouter_search_provider_without_api_key() -> None:
+    provider = build_search_provider_from_config(
+        provider_type=WebSearchProviderType.WEBROUTER,
+        api_key=None,
+        config={"num_results": "8", "timeout_seconds": "12"},
+    )
+    assert isinstance(provider, WebRouterSearchClient)
+    assert provider._num_results == 8  # noqa: SLF001
+    assert provider._timeout_seconds == 12  # noqa: SLF001
+
+
+def test_build_webrouter_content_provider_without_api_key() -> None:
+    provider = build_content_provider_from_config(
+        provider_type=WebContentProviderType.WEBROUTER,
+        api_key="",
+        config=WebContentProviderConfig(timeout_seconds=40),
+    )
+    assert isinstance(provider, WebRouterContentClient)
+    assert provider._timeout_seconds == 40  # noqa: SLF001
 
 
 def test_build_searxng_provider_without_api_key() -> None:

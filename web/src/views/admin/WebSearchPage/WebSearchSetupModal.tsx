@@ -18,6 +18,7 @@ import {
   getSingleContentConfigFieldValueForForm,
   getSearchConfigField,
   getContentConfigField,
+  contentProviderRequiresApiKey,
   searchProviderRequiresApiKey,
   getSearchProviderDisplayLabel,
   SEARCH_PROVIDER_DETAILS,
@@ -99,7 +100,7 @@ export function WebSearchSetupModal({ state }: WebSearchSetupModalProps) {
   const requiresApiKey =
     category === "search"
       ? searchProviderRequiresApiKey(providerType)
-      : providerType !== "onyx_web_crawler";
+      : contentProviderRequiresApiKey(providerType);
 
   const configField =
     category === "search"
