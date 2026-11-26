@@ -309,12 +309,13 @@ Mirrors Terraform craft_sandbox_runtime. An Onyx release before v6
 
 {{/*
 "true" when the Onyx images are a release before v6.0.0: global.version,
-or the chart appVersion when global.version floats (latest, edge, beta).
+or the chart appVersion when global.version floats (latest, edge, beta,
+also with "-dev").
 A published chart carries the newest stable tag as its appVersion
 (helm-chart-releases.yml), which is the release that "latest" points at.
 */}}
 {{- define "onyx.craftPreV6App" -}}
-{{- $v := toString .Values.global.version -}}
+{{- $v := trimSuffix "-dev" (toString .Values.global.version) -}}
 {{- if not (include "onyx.craftFcPinned" $v) -}}{{- $v = toString .Chart.AppVersion -}}{{- end -}}
 {{- include "onyx.craftPreV6Version" $v -}}
 {{- end }}
