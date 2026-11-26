@@ -27,7 +27,7 @@ from onyx.integrations.connections import preset_organization_values
 from onyx.integrations.policy import admin_blocked_actions
 from onyx.skills.built_in import iter_builtin_skill_files
 from onyx.skills.bundle import SKILL_MD_NAME, TEMPLATE_SUFFIX
-from onyx.tools.tool_name import app_action_tool_name
+from onyx.tools.tool_name import preset_tool_name
 from onyx.utils.logger import setup_logger
 
 logger = setup_logger()
@@ -149,7 +149,7 @@ def build_app_tools_section(integration_id: int) -> str:
     """How the commands of the skill and the chat tools of the app divide the
     work. A chat has one tool for each action of the app. A tool, and a
     command that exec_command waits on, can ask the user for approval."""
-    prefix = app_action_tool_name(integration_id, "")
+    prefix = preset_tool_name(integration_id, "")
     return "\n".join(
         [
             f"When you have tools whose names start with `{prefix}`, each one "

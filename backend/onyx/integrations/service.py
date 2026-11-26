@@ -1951,7 +1951,7 @@ def set_action_grants__no_commit(
         if always_asks(key):
             raise OnyxError(
                 OnyxErrorCode.INVALID_INPUT,
-                f"Craft asks for approval for each {key} request. "
+                f"Onyx asks for approval for each {key} request. "
                 "You cannot save Always allow for it.",
             )
         if admin_policies[key] is EffectivePolicy.ALLOW:

@@ -76,7 +76,7 @@ from onyx.db.models import (
 )
 from onyx.error_handling.error_codes import OnyxErrorCode
 from onyx.error_handling.exceptions import OnyxError
-from onyx.external_apps.matching.engine import WHOLE_DOMAIN_ACTION_TYPE
+from onyx.external_apps.models import OTHER_REQUEST_ACTION_KEY
 from onyx.file_store.azure_blob_file_store import AzureBlobBackedFileStore
 from onyx.file_store.file_store import (
     FileStore,
@@ -2141,7 +2141,7 @@ def test_an_action_with_no_integration_needs_a_builtin_key() -> None:
 def test_an_approval_for_the_chat_does_not_cover_the_request_tool(
     db_session: Session, chat: ApprovalChat
 ) -> None:
-    """The request tool of an app (`unspecified`) asks each time: an
+    """The other-request action of an app (`unspecified`) asks each time: an
     approval for the chat is saved as a single approval, and the next call
     asks again."""
 
@@ -2157,7 +2157,7 @@ def test_an_approval_for_the_chat_does_not_cover_the_request_tool(
             arguments={},
             scope=ToolApprovalScope(
                 integration_id=chat.integration_id,
-                action_id=WHOLE_DOMAIN_ACTION_TYPE,
+                action_id=OTHER_REQUEST_ACTION_KEY,
             ),
             signed_out=False,
         )

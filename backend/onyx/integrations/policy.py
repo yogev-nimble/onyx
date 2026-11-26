@@ -36,7 +36,7 @@ from onyx.db.integration_policy import (
     list_persona_integration_links,
 )
 from onyx.db.models import Integration, IntegrationAction
-from onyx.external_apps.matching.engine import WHOLE_DOMAIN_ACTION_TYPE
+from onyx.external_apps.models import OTHER_REQUEST_ACTION_KEY
 from onyx.integrations.actions import integration_actions
 from onyx.integrations.models import (
     ActionSettings,
@@ -89,11 +89,11 @@ def parse_action_settings(raw: Mapping[str, object] | None) -> ActionSettings:
 
 
 def always_asks(action_key: str) -> bool:
-    """A request to an app that matches no action (the request tool) asks
-    each time, unless the policy is Blocked. No setting, chat grant or run
-    mode makes it Allow. An MCP tool with the same name also asks each time,
-    which is the safe side."""
-    return action_key == WHOLE_DOMAIN_ACTION_TYPE
+    """The other-request action (a request to an app that matches no other
+    action) asks each time, unless the policy is Blocked. No setting, chat
+    grant or run mode makes it Allow. An MCP tool with the same key also asks
+    each time, which is the safe side."""
+    return action_key == OTHER_REQUEST_ACTION_KEY
 
 
 def action_default_policy(action: IntegrationAction | None) -> EffectivePolicy:
