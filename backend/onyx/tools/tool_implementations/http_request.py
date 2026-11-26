@@ -1,5 +1,5 @@
 """The one HTTP sender for the chat tools that call an API integration: the
-OpenAPI tools and the app action tools."""
+OpenAPI tools and the preset tools."""
 
 from email.message import Message
 from enum import Enum
