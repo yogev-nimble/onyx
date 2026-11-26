@@ -121,9 +121,13 @@ export function SignInMethodFields({
   };
 
   if (draft.authMode === "none") return null;
+  // A saved method outside the list keeps the selector, so it can be changed.
+  const choosable =
+    methods.length > 1 ||
+    (draft.authMethod !== null && draft.authMethod !== methods[0]);
   return (
     <Section gap={4} alignItems="stretch" height="auto">
-      {methods.length > 1 && (
+      {choosable && (
         <InputVertical title={t("method.title")}>
           <InputSingleSelect
             placeholder={t("method.title")}
