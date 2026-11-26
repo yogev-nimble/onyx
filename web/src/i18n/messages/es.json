@@ -10480,6 +10480,7 @@
           },
           "failed": "No se pudo leer la especificación.",
           "specError": "No se puede agregar la especificación: {detail}",
+          "tooLarge": "El archivo supera los 5 MB.",
           "checkFailed": "Onyx no pudo comprobar la URL. Inténtelo de nuevo."
         },
         "detected": {
