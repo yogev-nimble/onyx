@@ -21,7 +21,8 @@ class FakeWebRouter:
         self.outcome = outcome
         self.calls: list[tuple[list[str], dict[str, Any]]] = []
 
-    def __call__(self) -> FakeWebRouter:
+    def __call__(self, *, use_environment: bool) -> FakeWebRouter:
+        assert use_environment is False
         return self
 
     def __enter__(self) -> FakeWebRouter:

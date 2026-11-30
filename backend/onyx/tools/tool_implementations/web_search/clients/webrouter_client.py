@@ -24,10 +24,8 @@ class WebRouterSearchClient(WebSearchProvider):
     """Web search through the open-source WebRouter library.
 
     WebRouter sends each query to one search backend. If that backend fails,
-    the next backend answers. It needs no API key: with no backend key it uses
-    the keyless tiers of its backends. A backend key in the API server
-    environment, for example `TAVILY_API_KEY` or `EXA_API_KEY`, puts that
-    backend first.
+    the next backend answers. It uses only keyless backends and ignores
+    backend keys in the API server environment.
     """
 
     def __init__(
@@ -49,7 +47,7 @@ class WebRouterSearchClient(WebSearchProvider):
     def search(self, query: str) -> list[WebSearchResult]:
         site_operators = extract_site_operators(query)
         try:
-            with WebRouter() as router:
+            with WebRouter(use_environment=False) as router:
                 response = router.search(
                     site_operators.query or query,
                     max_results=self._num_results,

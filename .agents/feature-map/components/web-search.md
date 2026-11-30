@@ -89,7 +89,8 @@ client. They raise when a type's required config is missing, such as a
 SearXNG base URL or a Firecrawl base URL. See `shared_configs/enums.py` for
 the current provider types. `provider_requires_api_key` exempts SearXNG and
 WebRouter, and `content_provider_requires_api_key` exempts the Onyx crawler and
-WebRouter. WebRouter reads backend keys from the API server environment.
+WebRouter. Both WebRouter clients use `use_environment=False` to ignore backend
+keys in the API server environment and use only keyless backends.
 With no active content provider, `open_url` uses the built-in `OnyxWebCrawler`.
 
 **Shared keys.** Some vendors serve both search and content. Their key is

@@ -24,8 +24,8 @@ class WebRouterContentClient(WebContentProvider):
 
     WebRouter sends the URLs to one extraction backend, which fetches the pages
     on its own servers, so Onyx never connects to the pages. If that backend
-    fails, the next backend answers. It needs no API key, and backend keys in
-    the API server environment are used first, as for `WebRouterSearchClient`.
+    fails, the next backend answers. It uses only keyless backends and ignores
+    backend keys in the API server environment.
     """
 
     def __init__(self, *, timeout_seconds: int = _DEFAULT_TIMEOUT_SECONDS) -> None:
@@ -35,7 +35,7 @@ class WebRouterContentClient(WebContentProvider):
         if not urls:
             return []
         try:
-            with WebRouter() as router:
+            with WebRouter(use_environment=False) as router:
                 response = router.extract(
                     list(urls),
                     format="markdown",

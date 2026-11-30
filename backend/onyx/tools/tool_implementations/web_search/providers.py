@@ -72,8 +72,8 @@ def _parse_positive_int_config(
 def provider_requires_api_key(provider_type: WebSearchProviderType) -> bool:
     """Return True if the given provider type requires an API key.
     SearXNG uses public search engines that do not require an API key. You can also set it up in a way which requires
-    a key but SearXNG itself does not require a key. WebRouter uses the keyless tiers of its backends, or the backend
-    keys in the API server environment.
+    a key but SearXNG itself does not require a key. WebRouter uses only keyless backends and ignores keys
+    in the API server environment.
     """
     return provider_type not in (
         WebSearchProviderType.SEARXNG,

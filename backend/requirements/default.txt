@@ -3489,9 +3489,9 @@ wcwidth==0.9.4 \
     # via
     #   prompt-toolkit
     #   urwid
-webrouter==0.16.0 \
-    --hash=sha256:26adcd03503a5f7459f495f84735992c2720951932d986004eeeb99d8dd747f9 \
-    --hash=sha256:3ee89bae0fd054501914447e42ace2d93f239295c3e1a9b01b3eeead204f311d
+webrouter==0.17.0 \
+    --hash=sha256:019e78759eb39cc8283574b0f75e1309ca5cd0740a730dba3f0949fe8220c276 \
+    --hash=sha256:01e6465642c0ad24303424720e135692cabf152799b32e1761bea98fdcd54eb9
 websocket-client==1.9.0 \
     --hash=sha256:9e813624b6eb619999a97dc7958469217c3176312b3a16a4bd1bc7e08a46ec98 \
     --hash=sha256:af248a825037ef591efbf6ed20cc5faa03d3b47b9e5a2230a529eeee1c1fc3ef

@@ -88,10 +88,8 @@ The web search action does not appear in chat until an admin connects a search e
         is an open-source library that sends each query to one of several search APIs. If that API fails,
         the next one answers. It needs no API key, so click **Connect** and save.
 
-        With no keys, WebRouter uses the free tiers of its search APIs, which are for light use.
-        On a self-hosted deployment, you can add an API key for one of these APIs,
-        for example `TAVILY_API_KEY` or `EXA_API_KEY`, to the environment of the API server.
-        WebRouter then tries that API first. Onyx changes a `site:` filter into a domain filter.
+        WebRouter uses only the free tiers of its search APIs, which are for light use.
+        It ignores API keys in the server environment. Onyx changes a `site:` filter into a domain filter.
       </Tab>
     </Tabs>
   </Step>
@@ -127,7 +125,7 @@ The web search action does not appear in chat until an admin connects a search e
       <Tab title="WebRouter">
         Needs no API key: click **Set as Default**. WebRouter sends the URLs to an extraction API,
         which reads the pages on its own servers. If that API fails, the next one answers.
-        API keys in the API server environment apply, as for the WebRouter search engine.
+        WebRouter uses only keyless backends and ignores API keys in the server environment.
       </Tab>
     </Tabs>
   </Step>
